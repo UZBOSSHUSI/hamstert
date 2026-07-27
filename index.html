@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntiGravity — Premium Mobile Game UI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Space Particles -->
+    <canvas id="space-bg"></canvas>
+
+    <!-- Main HUD Outer Container -->
+    <div class="hud-container">
+        <!-- Top Navigation & Control Bar -->
+        <header class="hud-header">
+            <div class="hud-logo">
+                <span class="pulse-glow"></span>
+                <h1>ANTI<span>GRAVITY</span></h1>
+                <small>DEVELOPER SIMULATOR</small>
+            </div>
+            
+            <nav class="hud-nav">
+                <button class="nav-btn active" data-target="trio">
+                    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                    COSMIC TRIO
+                </button>
+                <button class="nav-btn" data-target="parkour">
+                    <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" fill="currentColor"/></svg>
+                    PARKOUR DASH
+                </button>
+                <button class="nav-btn" data-target="clicker">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+                    TAP-TO-EARN
+                </button>
+            </nav>
+
+            <div class="hud-controls">
+                <button id="sound-toggle" class="control-btn" title="Toggle Game Audio">
+                    <svg id="sound-icon-on" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                    </svg>
+                    <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                    </svg>
+                    <span>SOUND FX</span>
+                </button>
+                <div class="network-status">
+                    <span class="ping-text">PING: 24MS</span>
+                    <span class="battery-text">100% 🔋</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT VIEWER -->
+        <main class="hud-main">
+
+            <!-- ================= SCENE 1: COSMIC TRIO ================= -->
+            <section id="scene-trio" class="scene active">
+                <div class="scene-info">
+                    <h2>THE COSMIC PORTAL SHOWROOM</h2>
+                    <p>Three futuristic phones floating in cosmic space. Tap on portals to charge character energy cycles.</p>
+                </div>
+                
+                <div class="trio-layout">
+                    <!-- Phone 1: The Cat/Astronaut -->
+                    <div class="phone-wrapper float-delay-1" id="phone-astronaut">
+                        <div class="phone-frame">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen bg-trio-pink">
+                                <div class="app-header">
+                                    <div class="stat-box pink-neon">
+                                        <span class="label">Earn per tap</span>
+                                        <span class="val pink-glow">+15</span>
+                                    </div>
+                                    <div class="stat-box pink-neon">
+                                        <span class="label">Coin to levelup</span>
+                                        <span class="val">50.0M</span>
+                                    </div>
+                                    <div class="stat-box pink-neon">
+                                        <span class="label">Profit per Hour</span>
+                                        <span class="val pink-glow">+500K</span>
+                                    </div>
+                                </div>
+                                <div class="phone-body">
+                                    <div class="hero-name">The Astronaut</div>
+                                    <div class="balance-display pink-glow">
+                                        <span class="coin-icon">✨</span>
+                                        <span class="coin-count" id="astro-coins">12,654,000</span>
+                                    </div>
+                                    <div class="level-badge pink">Level 8/10</div>
+                                    
+                                    <!-- Portal Area -->
+                                    <div class="portal-container pink">
+                                        <div class="energy-orbit pink"></div>
+                                        <div class="portal-glow pink"></div>
+                                        <img src="assets/images/astronaut.png" alt="Astronaut" class="character-img float-char">
+                                    </div>
+
+                                    <div class="xp-bar-container">
+                                        <div class="xp-label"><span>Rank: Silver</span><span>82%</span></div>
+                                        <div class="xp-track"><div class="xp-fill pink" style="width: 82%;"></div></div>
+                                    </div>
+                                </div>
+                                <div class="app-footer">
+                                    <button class="footer-btn active"><span class="icon">🌌</span>Exchange</button>
+                                    <button class="footer-btn"><span class="icon">⚒️</span>Mine</button>
+                                    <button class="footer-btn"><span class="icon">👥</span>Friends</button>
+                                    <button class="footer-btn"><span class="icon">🏆</span>Earn</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone 2: The Robot -->
+                    <div class="phone-wrapper float-delay-2 active-focus" id="phone-robot">
+                        <div class="phone-frame">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen bg-trio-blue">
+                                <div class="app-header">
+                                    <div class="stat-box blue-neon">
+                                        <span class="label">Earn per tap</span>
+                                        <span class="val blue-glow">+25</span>
+                                    </div>
+                                    <div class="stat-box blue-neon">
+                                        <span class="label">Coin to levelup</span>
+                                        <span class="val">100.0M</span>
+                                    </div>
+                                    <div class="stat-box blue-neon">
+                                        <span class="label">Profit per Hour</span>
+                                        <span class="val blue-glow">+850K</span>
+                                    </div>
+                                </div>
+                                <div class="phone-body">
+                                    <div class="hero-name">The Architect</div>
+                                    <div class="balance-display blue-glow">
+                                        <span class="coin-icon">🔮</span>
+                                        <span class="coin-count" id="robot-coins">20,000,000</span>
+                                    </div>
+                                    <div class="level-badge blue">Level 9/10</div>
+                                    
+                                    <!-- Portal Area -->
+                                    <div class="portal-container blue">
+                                        <div class="energy-orbit blue"></div>
+                                        <div class="portal-glow blue"></div>
+                                        <img src="assets/images/robot.png" alt="Robot" class="character-img float-char">
+                                    </div>
+
+                                    <div class="xp-bar-container">
+                                        <div class="xp-label"><span>Rank: Gold</span><span>64%</span></div>
+                                        <div class="xp-track"><div class="xp-fill blue" style="width: 64%;"></div></div>
+                                    </div>
+                                </div>
+                                <div class="app-footer">
+                                    <button class="footer-btn active"><span class="icon">🌌</span>Exchange</button>
+                                    <button class="footer-btn"><span class="icon">⚒️</span>Mine</button>
+                                    <button class="footer-btn"><span class="icon">👥</span>Friends</button>
+                                    <button class="footer-btn"><span class="icon">🏆</span>Earn</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone 3: The Fox -->
+                    <div class="phone-wrapper float-delay-3" id="phone-fox">
+                        <div class="phone-frame">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen bg-trio-yellow">
+                                <div class="app-header">
+                                    <div class="stat-box yellow-neon">
+                                        <span class="label">Earn per tap</span>
+                                        <span class="val yellow-glow">+18</span>
+                                    </div>
+                                    <div class="stat-box yellow-neon">
+                                        <span class="label">Coin to levelup</span>
+                                        <span class="val">80.0M</span>
+                                    </div>
+                                    <div class="stat-box yellow-neon">
+                                        <span class="label">Profit per Hour</span>
+                                        <span class="val yellow-glow">+620K</span>
+                                    </div>
+                                </div>
+                                <div class="phone-body">
+                                    <div class="hero-name">The Nomad Fox</div>
+                                    <div class="balance-display yellow-glow">
+                                        <span class="coin-icon">🌀</span>
+                                        <span class="coin-count" id="fox-coins">8,412,300</span>
+                                    </div>
+                                    <div class="level-badge yellow">Level 7/10</div>
+                                    
+                                    <!-- Portal Area -->
+                                    <div class="portal-container yellow">
+                                        <div class="energy-orbit yellow"></div>
+                                        <div class="portal-glow yellow"></div>
+                                        <img src="assets/images/fox.png" alt="Fox" class="character-img float-char">
+                                    </div>
+
+                                    <div class="xp-bar-container">
+                                        <div class="xp-label"><span>Rank: Bronze</span><span>95%</span></div>
+                                        <div class="xp-track"><div class="xp-fill yellow" style="width: 95%;"></div></div>
+                                    </div>
+                                </div>
+                                <div class="app-footer">
+                                    <button class="footer-btn active"><span class="icon">🌌</span>Exchange</button>
+                                    <button class="footer-btn"><span class="icon">⚒️</span>Mine</button>
+                                    <button class="footer-btn"><span class="icon">👥</span>Friends</button>
+                                    <button class="footer-btn"><span class="icon">🏆</span>Earn</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= SCENE 2: PARKOUR DASH ================= -->
+            <section id="scene-parkour" class="scene">
+                <main class="split-view">
+                    <!-- Left: Control Panel & Upgrades -->
+                    <div class="dashboard-panel glass-card">
+                        <h3>GRAVITY CONTROLLER</h3>
+                        <p class="panel-desc">Modify gravity anomalies and upgrade performance matrixes.</p>
+
+                        <div class="dashboard-stats">
+                            <div class="metric-card">
+                                <span class="label">Coins Gathered</span>
+                                <span class="val font-orbitron text-cyan" id="pk-coins">1,500</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="label">Infinity Gems</span>
+                                <span class="val font-orbitron text-purple" id="pk-gems">82</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-sli-grp">
+                            <label>DASH VELOCITY: <span id="val-speed" class="text-cyan">50 m/s</span></label>
+                            <input type="range" id="slider-speed" min="20" max="150" value="50" class="neon-slider-cyan">
+                        </div>
+
+                        <div class="metric-sli-grp">
+                            <label>G-FORCE LEVEL: <span id="val-gravity" class="text-purple">-1.0 G (Inverted)</span></label>
+                            <input type="range" id="slider-gravity" min="5" max="30" value="10" class="neon-slider-purple">
+                        </div>
+
+                        <!-- Parkour Upgrades List -->
+                        <div class="upgrade-list-panel">
+                            <h4>UPGRADE MATRIX</h4>
+                            <div class="upgrade-card-item" id="upg-boots">
+                                <div class="ud-info">
+                                    <span class="title">Quantum Boots</span>
+                                    <span class="effect">Increases flip speed by +15%</span>
+                                    <span class="cost">Cost: 350 Coins</span>
+                                </div>
+                                <button class="upg-btn">UPGRADE</button>
+                            </div>
+                            <div class="upgrade-card-item" id="upg-shield">
+                                <div class="ud-info">
+                                    <span class="title">Gravity Cushion</span>
+                                    <span class="effect">Decreases land cooldown</span>
+                                    <span class="cost">Cost: 800 Coins</span>
+                                </div>
+                                <button class="upg-btn">UPGRADE</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Central Phone Simulation -->
+                    <div class="phone-showcase">
+                        <div class="phone-frame landscape-phone">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen bg-space-run">
+                                <!-- Parkour Canvas Game Simulation -->
+                                <div class="parkour-hud">
+                                    <!-- Back to Trio -->
+                                    <div class="hud-top-row">
+                                        <div class="hud-capsule"><span class="dot crimson"></span>🏃 RUNNING</div>
+                                        <div class="hud-capsule cyan-glow">SPEED: <span id="hud-val-speed">50M/S</span></div>
+                                        <div class="hud-capsule purple-glow">G: <span id="hud-val-g">-1.0G</span></div>
+                                    </div>
+                                    
+                                    <div class="hud-bottom-row">
+                                        <div class="hud-coin-gem">
+                                            <span>🪙 <b id="pk-hud-coins">1,500</b></span>
+                                            <span>💎 <b id="pk-hud-gems">82</b></span>
+                                        </div>
+                                        <div class="hud-action-info">TAP SCREEN TO INVERT GRAVITY</div>
+                                    </div>
+                                </div>
+
+                                <!-- Actual Game viewport -->
+                                <div class="parkour-viewport" id="parkour-tap-area">
+                                    <!-- Parallax Background Layers -->
+                                    <div class="bg-parallax-grid"></div>
+                                    <div class="neon-glow-laser"></div>
+                                    
+                                    <!-- Tracks -->
+                                    <div class="track ceiling-track"></div>
+                                    <div class="track floor-track"></div>
+
+                                    <!-- Rings & Obstacles -->
+                                    <div class="run-ring" id="test-ring-1" style="left: 300px; top: 30px;">
+                                        <div class="glowing-ring"></div>
+                                    </div>
+                                    <div class="run-ring" id="test-ring-2" style="left: 600px; bottom: 30px;">
+                                        <div class="glowing-ring pink"></div>
+                                    </div>
+
+                                    <!-- Runner Element -->
+                                    <div class="runner-element runner-upsidedown" id="runner-sprite">
+                                        <div class="runner-avatar">
+                                            <div class="runner-eye-glow"></div>
+                                            <div class="booster-flames"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </section>
+
+
+            <!-- ================= SCENE 3: TAP-TO-EARN (HAMSTER) ================= -->
+            <section id="scene-clicker" class="scene">
+                <main class="split-view">
+                    <!-- Left: Devices Simulator viewport -->
+                    <div class="phone-showcase">
+                        <div class="phone-frame">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen bg-hamster-glass">
+                                <div class="clicker-hud-header">
+                                    <div class="dashboard-pill pink">
+                                        <span class="title">Earn Per Tap</span>
+                                        <span class="value" id="c-ept">+1</span>
+                                    </div>
+                                    <div class="dashboard-pill blue">
+                                        <span class="title">Coins to Levelup</span>
+                                        <span class="value" id="c-next-lv">5.0K</span>
+                                    </div>
+                                    <div class="dashboard-pill green">
+                                        <span class="title">Profit Per Hour</span>
+                                        <span class="value" id="c-pph">+0</span>
+                                    </div>
+                                </div>
+
+                                <div class="clicker-main-content">
+                                    <div class="total-balance">
+                                        <span class="balance-label">COIN BALANCE</span>
+                                        <div class="balance-number-row">
+                                            <span class="rotating-coin">⚡</span>
+                                            <h1 id="c-balance">1,000</h1>
+                                        </div>
+                                        <div class="character-level-name">
+                                            <span>Rank: Gravity Cadet</span>
+                                            <span>Level 1/10</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Giant Interactive Portal character -->
+                                    <div class="clicker-portal" id="tapper-zone">
+                                        <div class="clicker-energy-circle"></div>
+                                        <div class="tapper-glow"></div>
+                                        <div class="robot-tapper-avatar">
+                                            <img src="assets/images/robot.png" alt="Robot Character" class="robot-tap-img">
+                                        </div>
+                                    </div>
+
+                                    <!-- Energy indicator -->
+                                    <div class="energy-indicator-box">
+                                        <div class="energy-labels">
+                                            <span>⚡ ENERGY</span>
+                                            <span><b id="c-energy-current">1000</b>/<b id="c-energy-max">1000</b></span>
+                                        </div>
+                                        <div class="energy-bar-track">
+                                            <div class="energy-bar-fill" id="c-energy-fill" style="width: 100%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Footer Nav inside Simulated phone -->
+                                <nav class="phone-footer-tabs">
+                                    <button class="p-tab active" data-tab="exchange">
+                                        <span class="ico">🔄</span>Exchange
+                                    </button>
+                                    <button class="p-tab" data-tab="mine">
+                                        <span class="ico">⛏️</span>Mine
+                                    </button>
+                                    <button class="p-tab" data-tab="missions">
+                                        <span class="ico">📋</span>Missions
+                                    </button>
+                                    <button class="p-tab" data-tab="leaderboard">
+                                        <span class="ico">📊</span>Rankings
+                                    </button>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Contextual panels (Upgrade Shop, Tasks, Rankings) -->
+                    <div class="shop-panel glass-card">
+                        <!-- Mine Panel -->
+                        <div class="panel-section active" id="clicker-tab-mine">
+                            <div class="panel-title-row">
+                                <h3>MINING DEPOT (UPGRADES)</h3>
+                                <p class="desc">Purchase infrastructure upgrades to increase coin mining yield.</p>
+                            </div>
+                            <div class="card-upgrades-grid">
+                                <div class="shop-card" data-upgrade="thruster">
+                                    <span class="card-icon">🚀</span>
+                                    <h4>Micro-Thrusters</h4>
+                                    <p class="effect">Hourly Income: +50/hr</p>
+                                    <div class="shop-card-footer">
+                                        <span class="level">Lv <b class="upg-lv">0</b></span>
+                                        <button class="buy-upgrade-btn">🪙 <b class="upg-cost">100</b></button>
+                                    </div>
+                                </div>
+                                <div class="shop-card" data-upgrade="portal">
+                                    <span class="card-icon">🌀</span>
+                                    <h4>Gravity Portal Core</h4>
+                                    <p class="effect">Hourly Income: +250/hr</p>
+                                    <div class="shop-card-footer">
+                                        <span class="level">Lv <b class="upg-lv">0</b></span>
+                                        <button class="buy-upgrade-btn">🪙 <b class="upg-cost">450</b></button>
+                                    </div>
+                                </div>
+                                <div class="shop-card" data-upgrade="visor">
+                                    <span class="card-icon">🕶️</span>
+                                    <h4>Holo-Visor upgrade</h4>
+                                    <p class="effect">Hourly Income: +1.2K/hr</p>
+                                    <div class="shop-card-footer">
+                                        <span class="level">Lv <b class="upg-lv">0</b></span>
+                                        <button class="buy-upgrade-btn">🪙 <b class="upg-cost">1.8K</b></button>
+                                    </div>
+                                </div>
+                                <div class="shop-card" data-upgrade="reactor">
+                                    <span class="card-icon">⚡</span>
+                                    <h4>Quantum Reactor</h4>
+                                    <p class="effect">Hourly Income: +8.0K/hr</p>
+                                    <div class="shop-card-footer">
+                                        <span class="level">Lv <b class="upg-lv">0</b></span>
+                                        <button class="buy-upgrade-btn">🪙 <b class="upg-cost">10K</b></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exchange Panel (Default landing description) -->
+                        <div class="panel-section" id="clicker-tab-exchange">
+                            <h3>GRAVITY ACADEMY EXCHANGE</h3>
+                            <p class="desc">Tap the robot to mine gravity energy. Upgrade mining assets using the "Mine" tab to trigger automated planetary income.</p>
+                            <div class="exchange-stats-box">
+                                <div class="stat-row"><span>Exchange Sponsor:</span> <strong class="text-cyan">UNREAL ORBITALS</strong></div>
+                                <div class="stat-row"><span>Total Global Players:</span> <span>4,295,492</span></div>
+                                <div class="stat-row"><span>Active Node connections:</span> <span>99.8%</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Missions Panel -->
+                        <div class="panel-section" id="clicker-tab-missions">
+                            <h3>CRITICAL ORBITAL TASKS</h3>
+                            <p class="desc">Perform standard mission objectives to secure booster grants.</p>
+                            <div class="mission-tasks-list">
+                                <div class="task-card-item" id="task-daily">
+                                    <div class="task-details">
+                                        <div class="t-title">Daily Gravity Scan</div>
+                                        <div class="t-reward">Reward: +500 Coins</div>
+                                    </div>
+                                    <button class="claim-task-btn">CLAIM</button>
+                                </div>
+                                <div class="task-card-item" id="task-invert">
+                                    <div class="task-details">
+                                        <div class="t-title">Jump to Space (Flips)</div>
+                                        <div class="t-reward">Flip gravity 5 times in Parkour Dash</div>
+                                    </div>
+                                    <button class="claim-task-btn disabled" disabled>GO TO DASH</button>
+                                </div>
+                                <div class="task-card-item" id="task-join">
+                                    <div class="task-details">
+                                        <div class="t-title">Establish Subspace Comm</div>
+                                        <div class="t-reward">Reward: +2,500 Coins</div>
+                                    </div>
+                                    <button class="claim-task-btn">JOIN CHANNEL</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Leaderboard Panel -->
+                        <div class="panel-section" id="clicker-tab-leaderboard">
+                            <h3>GRAVITY FORCE LEADERBOARD</h3>
+                            <p class="desc font-small">Global pilot rankings sorted by Net Orbital Profit.</p>
+                            <div class="leaderboard-table">
+                                <div class="leaderboard-row head">
+                                    <span>Rank</span><span>Pilot Tag</span><span>Coins Mined</span>
+                                </div>
+                                <div class="leaderboard-row gold">
+                                    <span>🥇 1</span><span>NebulaRacer_99</span><span>85,280,000</span>
+                                </div>
+                                <div class="leaderboard-row silver">
+                                    <span>🥈 2</span><span>VectorAstral</span><span>43,150,000</span>
+                                </div>
+                                <div class="leaderboard-row bronze">
+                                    <span>🥉 3</span><span>CypherPulse</span><span>20,490,000</span>
+                                </div>
+                                <div class="leaderboard-row current-user">
+                                    <span>🛡️ 4</span><span>You (Pilot Cadet)</span><span id="lb-user-coins">1,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- UI Overlay Sound Warning/Intro Banner -->
+    <div id="intro-modal" class="intro-modal">
+        <div class="intro-box">
+            <h2>Welcome to ANTI-GRAVITY</h2>
+            <p>Experience an ultra-premium cyberpunk HUD and mobile game simulator with synthesized audio, particle engines, and interactive game loops.</p>
+            <button id="btn-start" class="btn-primary">START SIMULATOR</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
